@@ -1,0 +1,20 @@
+# Start Aaram Se with one command:
+#
+#   docker compose up
+#
+# then open http://localhost:3000
+#
+# No .env file and no keys are needed. Every variable below has a default.
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Number dialled by the red "call the hospital" button.
+      HOSPITAL_PHONE: ${HOSPITAL_PHONE:-108}
+      # Optional AI helper. Leave these empty and the app shows "key not set" for that one feature.
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    restart: unless-stopped

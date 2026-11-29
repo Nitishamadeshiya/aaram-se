@@ -1,0 +1,48 @@
+# Keeps the optional live link in step with the code.
+#
+# The app's front end is plain files, so the live link is simply the contents of
+# public/ served by GitHub Pages from the gh-pages branch. It is the same
+# prototype as `docker compose up`, minus the optional AI helper (which needs a
+# server and is off without a key anyway).
+name: Live link
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - '.github/workflows/live-link.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-link
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish public/ to the gh-pages branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build the static copy
+        run: |
+          mkdir -p site/api
+          cp -R public/. site/
+          touch site/.nojekyll
+          printf '%s\n' '{"static":true,"hospitalPhone":"108","llm":{"enabled":false,"reason":"not available on the static copy"}}' > site/api/config
+
+      - name: Push it to gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publish ${GITHUB_SHA::7} from main"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

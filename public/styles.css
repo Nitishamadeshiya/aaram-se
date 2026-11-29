@@ -1,0 +1,882 @@
+/* Aaram Se
+   One instruction on screen, readable from two metres.
+   The only ornament is the syringe scale, and it tells you where you are.
+   Red is used for exactly one thing: stop. */
+
+@font-face {
+  font-family: 'Anek Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('fonts/anek-devanagari-devanagari-wght-normal.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF,
+    U+11B00-11B09;
+}
+
+@font-face {
+  font-family: 'Anek Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('fonts/anek-devanagari-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Anek Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('fonts/anek-devanagari-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --linen: #eef4f1; /* ward-wall white */
+  --paper: #ffffff;
+  --ink: #10312b; /* bottle-green ink, as on a case sheet */
+  --ink-soft: #46625b;
+  --scrub: #1f7a68; /* theatre green */
+  --glass: #b9cec7; /* the lines on a syringe barrel */
+  --amber: #a85d08; /* iodine */
+  --alarm: #c8281e; /* stop */
+
+  --font: 'Anek Devanagari', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', system-ui,
+    sans-serif;
+  --step: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+p,
+h1,
+h2,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- layout */
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 400px);
+  gap: 3.5rem;
+  justify-content: center;
+  align-items: start;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.phone {
+  position: sticky;
+  top: 2.5rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: min(840px, calc(100dvh - 5rem));
+  overflow: hidden;
+  background: var(--paper);
+  border: 1.5px solid var(--glass);
+  border-radius: 28px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.side {
+  display: grid;
+  gap: 2.25rem;
+  padding-top: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    display: block;
+    padding: 0;
+  }
+
+  .phone {
+    position: static;
+    min-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .side {
+    padding: 1.75rem 1.25rem 3rem;
+  }
+}
+
+/* ------------------------------------------------------------------- bar */
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem 0.9rem;
+  border-bottom: 1.5px solid var(--glass);
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.brand-roman {
+  margin-left: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--glass);
+}
+
+.status[data-mode='listening'] .dot {
+  background: var(--scrub);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.status[data-mode='speaking'] .dot {
+  background: var(--amber);
+}
+
+.status[data-mode='paused'] .dot {
+  background: var(--ink-soft);
+}
+
+.status[data-mode='blocked'] .dot {
+  background: transparent;
+  border: 2px solid var(--alarm);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.45;
+  }
+}
+
+/* --------------------------------------------------------------- screens */
+
+.screen {
+  display: none;
+  min-height: 0;
+}
+
+body[data-screen='start'] .screen-start,
+body[data-screen='home'] .screen-home,
+body[data-screen='record'] .screen-record,
+body[data-screen='stop'] .screen-stop {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 1.75rem 1.4rem 1.5rem;
+}
+
+body[data-screen='task'] .screen-task {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+}
+
+/* The words being spoken. The Hindi is what she hears; the rest is for readers. */
+.spoken {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.line-hi {
+  font-size: clamp(2rem, 6.4vw + 0.4rem, 2.7rem);
+  font-weight: 700;
+  line-height: 1.36;
+  text-wrap: balance;
+}
+
+/* The last line carries two clock times and runs long; set it a size down. */
+.line-hi.is-long {
+  font-size: clamp(1.5rem, 4.4vw + 0.4rem, 1.95rem);
+  line-height: 1.42;
+}
+
+.line-roman {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.line-en {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+/* ----------------------------------------------------------------- start */
+
+.screen-start h1 {
+  font-size: clamp(1.9rem, 5.6vw + 0.5rem, 2.5rem);
+  font-weight: 800;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.start-en {
+  margin-top: 0.75rem;
+  max-width: 34ch;
+  color: var(--ink-soft);
+}
+
+/* The feed, drawn as the scale on a syringe: eight graduations, top to bottom. */
+.preview {
+  display: grid;
+  border-left: 2px solid var(--ink);
+  margin-left: 2.1rem;
+}
+
+.preview li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0.34rem 0 0.34rem 1.6rem;
+  line-height: 1.3;
+}
+
+.preview li::before {
+  content: attr(data-n);
+  position: absolute;
+  left: -2.1rem;
+  top: 0.34rem;
+  width: 1.5rem;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.preview li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.05rem;
+  width: 1rem;
+  height: 2px;
+  background: var(--ink);
+}
+
+.preview-hi {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.preview-en {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.start-action {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.start-hint {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------------ home */
+
+.say {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.say-title {
+  font-weight: 600;
+}
+
+.say-title-en {
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.phrase {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.5rem 0.25rem 0.5rem 1rem;
+  background: none;
+  border: 0;
+  border-left: 3px solid var(--scrub);
+  text-align: left;
+  cursor: pointer;
+}
+
+.phrase:hover {
+  background: var(--linen);
+}
+
+.phrase-hi {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.phrase-en {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.next {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1.5px solid var(--glass);
+  font-weight: 500;
+}
+
+.next b {
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ task */
+
+.scale {
+  --fill: 0%;
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  border-right: 2px solid var(--ink);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(2.5% - 1.5px),
+    var(--glass) calc(2.5% - 1.5px),
+    var(--glass) 2.5%
+  );
+  background-position: right top;
+  background-size: 0.6rem 100%;
+  background-repeat: no-repeat;
+}
+
+.scale::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--fill);
+  background: rgba(31, 122, 104, 0.15);
+  transition: height 0.45s ease;
+}
+
+.scale li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.scale li::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: calc(50% - 1px);
+  width: 1rem;
+  height: 2px;
+  background: var(--ink);
+}
+
+.scale li.is-done {
+  color: var(--scrub);
+}
+
+.scale li.is-current {
+  z-index: 1;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* The plunger: a solid band across the barrel at the step she is on. */
+.scale li.is-current::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1.3rem) 0;
+  z-index: -1;
+  background: var(--scrub);
+}
+
+.scale li.is-current::after {
+  background: #fff;
+}
+
+.now {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.75rem 1.4rem 1.5rem 1.3rem;
+  min-width: 0;
+}
+
+.count {
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--scrub);
+}
+
+.phone.flash-ok .now {
+  animation: ok 0.55s ease-out;
+}
+
+@keyframes ok {
+  from {
+    background: rgba(31, 122, 104, 0.2);
+  }
+  to {
+    background: rgba(31, 122, 104, 0);
+  }
+}
+
+/* What she can say right now. Quiet, because the voice has already said it. */
+.hints {
+  display: grid;
+  gap: 0.2rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--glass);
+}
+
+.hints[hidden],
+.danger-hint[hidden] {
+  display: none;
+}
+
+.hints-say {
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.hints-label {
+  margin-right: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.hints-say b {
+  margin-right: 0.45rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hints-en,
+.danger-en {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.danger-hint {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1.5px solid var(--glass);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.answers {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.answers[hidden] {
+  display: none;
+}
+
+.answers-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* --------------------------------------------------------------- buttons */
+
+.button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05rem;
+  min-height: 4rem;
+  padding: 0.8rem 1.2rem;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-en {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.button-primary {
+  background: var(--scrub);
+  color: #fff;
+}
+
+.button-primary:hover {
+  background: #186454;
+}
+
+.button-start {
+  min-height: 5rem;
+  font-size: 1.7rem;
+}
+
+.button-ghost {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+
+.button-amount {
+  flex: 1 1 5.5rem;
+  min-height: 3.5rem;
+  background: transparent;
+  border-color: var(--scrub);
+  color: var(--ink);
+  font-size: 1.2rem;
+}
+
+.button-small {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.link-button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--scrub);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ stop */
+
+body[data-screen='stop'] .phone {
+  background: var(--alarm);
+  border-color: var(--alarm);
+  color: #fff;
+}
+
+body[data-screen='stop'] .bar,
+body[data-screen='stop'] .ear {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+body[data-screen='stop'] .brand-roman,
+body[data-screen='stop'] .line-en,
+body[data-screen='stop'] .ear-en,
+body[data-screen='stop'] .ear-label,
+body[data-screen='stop'] .disclaimer {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+body[data-screen='stop'] .dot {
+  background: #fff;
+  border: 0;
+  animation: none;
+}
+
+.stop-actions {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: auto;
+}
+
+.button-call {
+  min-height: 5.5rem;
+  background: #fff;
+  color: var(--alarm);
+  font-size: 1.6rem;
+}
+
+/* ---------------------------------------------------------------- record */
+
+.feeds {
+  display: grid;
+  border-top: 1.5px solid var(--glass);
+}
+
+.feeds li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--glass);
+  font-variant-numeric: tabular-nums;
+}
+
+.feed-when {
+  color: var(--ink-soft);
+}
+
+.feed-what {
+  font-weight: 700;
+  text-align: right;
+}
+
+.feeds li.is-stopped .feed-what {
+  color: var(--alarm);
+}
+
+.feed-tag {
+  margin-left: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.screen-record .button-ghost {
+  margin-top: auto;
+}
+
+/* ------------------------------------------------------------------- ear */
+
+.ear {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem 1.4rem 1.1rem;
+  border-top: 1.5px solid var(--glass);
+  font-size: 0.98rem;
+}
+
+.ear-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.ear-row[hidden] {
+  display: none;
+}
+
+.ear-label {
+  font-weight: 700;
+  color: var(--scrub);
+}
+
+.ear-en {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.notice {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--amber);
+  background: #fbf3e4;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.disclaimer {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ------------------------------------------------------------ side panel */
+
+.panel summary {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.panel > :not(summary) {
+  margin-top: 0.9rem;
+}
+
+.panel-note {
+  max-width: 46ch;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.type-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+
+.type-form input {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1.5px solid var(--glass);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chip {
+  padding: 0.3rem 0.75rem;
+  border: 1.5px solid var(--glass);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--scrub);
+}
+
+.chip[data-kind='danger'] {
+  border-color: var(--alarm);
+  color: var(--alarm);
+}
+
+.chip[data-kind='noise'] {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.options,
+.tools {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.option select {
+  margin-left: 0.4rem;
+  padding: 0.2rem 0.4rem;
+  border: 1.5px solid var(--glass);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.facts {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--glass);
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.noscript {
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

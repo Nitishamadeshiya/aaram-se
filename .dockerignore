@@ -1,0 +1,10 @@
+.git
+.github
+.env
+.env.*
+node_modules
+tests
+docs
+*.md
+*.log
+.DS_Store

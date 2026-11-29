@@ -1,0 +1,83 @@
+# Checks on every push what the hackathon asks for:
+#   - the unit tests pass
+#   - `docker compose up` starts the app with no .env file and no keys
+#   - the page on port 3000 is the app
+#   - the voice flow works in real Chrome against that container
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm test
+
+  docker:
+    name: Docker Compose starts with no keys
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: There is no .env file
+        run: test ! -e .env
+
+      - name: Start with one command
+        run: docker compose up -d --build --wait
+
+      - name: Port 3000 shows the app
+        run: |
+          curl -fsS http://localhost:3000/ | grep -q 'id="start-button"'
+          curl -fsS http://localhost:3000/api/health
+          curl -fsS http://localhost:3000/api/config | grep -q 'key not set'
+
+      - name: Container logs
+        if: always()
+        run: docker compose logs
+
+      - name: Stop
+        if: always()
+        run: docker compose down
+
+  browser:
+    name: Voice flow in real Chrome, against the container
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Start with one command
+        run: docker compose up -d --build --wait
+
+      - name: Install the browser driver (not a dependency of the app)
+        run: npm install --no-save playwright-core@1.49.1
+
+      # Each check is given one more try, because they depend on real timers.
+      - name: The whole flow, typed
+        run: node tests/browser/flow.mjs || node tests/browser/flow.mjs
+        env:
+          BASE_URL: http://localhost:3000/
+
+      - name: The voice loop, with echo
+        run: node tests/browser/voice.mjs || node tests/browser/voice.mjs
+        env:
+          BASE_URL: http://localhost:3000/
+
+      - name: Stop
+        if: always()
+        run: docker compose down

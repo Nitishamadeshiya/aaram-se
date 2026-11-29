@@ -1,0 +1,6 @@
+# Keep line endings the same on every computer, so the Docker build
+# gets identical files whether the code was committed from Windows, macOS or Linux.
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.pdf binary

@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aaram Se: pitch deck, India Runs on Voice, Round 2</title>
+    <meta name="author" content="Aaram Se team" />
+    <meta name="description" content="Aaram Se is a voice-first prototype that talks a family caregiver through tube feeding at home in Hindi. Problem and solution, who it is for and how many, what it depends on, and the launch plan." />
+    <!--
+      Source of docs/Aaram-Se-pitch-deck.pdf.
+      To rebuild: serve the repository root over http, open this page in Chrome
+      and print to PDF with no margins, or run
+        google-chrome --headless --no-pdf-header-footer --print-to-pdf=docs/Aaram-Se-pitch-deck.pdf http://localhost:8000/docs/pitch-deck.html
+      Every point is written as text. The one picture repeats what the text says.
+    -->
+    <style>
+      @font-face {
+        font-family: 'Anek Devanagari';
+        src: url('../public/fonts/anek-devanagari-devanagari-wght-normal.woff2') format('woff2');
+        font-weight: 100 800;
+        unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+      }
+      @font-face {
+        font-family: 'Anek Devanagari';
+        src: url('../public/fonts/anek-devanagari-latin-ext-wght-normal.woff2') format('woff2');
+        font-weight: 100 800;
+        unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Anek Devanagari';
+        src: url('../public/fonts/anek-devanagari-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 800;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @page {
+        size: 1280px 720px;
+        margin: 0;
+      }
+
+      :root {
+        --linen: #eef4f1;
+        --paper: #ffffff;
+        --ink: #10312b;
+        --ink-soft: #46625b;
+        --scrub: #1f7a68;
+        --glass: #b9cec7;
+        --amber: #a85d08;
+        --alarm: #c8281e;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-family: 'Anek Devanagari', 'Noto Sans', system-ui, sans-serif;
+        font-size: 19px;
+        line-height: 1.42;
+        color: var(--ink);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        background: #5b6b67;
+      }
+
+      /* One page. The rail on the left is the scale of a syringe; the plunger sits at this page's place in the deck. */
+      .page {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: var(--linen);
+        page-break-after: always;
+        break-after: page;
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+      }
+
+      .rail {
+        position: relative;
+        border-right: 2px solid var(--ink);
+        background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 16px, var(--glass) 16px, var(--glass) 18px);
+        background-size: 10px 100%;
+        background-position: right top;
+        background-repeat: no-repeat;
+      }
+
+      .rail::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: calc(var(--at) * 1%);
+        background: rgba(31, 122, 104, 0.14);
+      }
+
+      .rail b {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(var(--at) * 1% - 22px);
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--scrub);
+        color: #fff;
+        font-size: 22px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .body {
+        display: flex;
+        flex-direction: column;
+        padding: 44px 56px 34px 48px;
+        min-width: 0;
+      }
+
+      .where {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--scrub);
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-size: 40px;
+        line-height: 1.16;
+        font-weight: 800;
+        letter-spacing: -0.005em;
+        max-width: 24em;
+        text-wrap: balance;
+      }
+
+      .lede {
+        margin-top: 12px;
+        font-size: 20px;
+        line-height: 1.4;
+        color: var(--ink-soft);
+        max-width: 46em;
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 34px;
+        margin-top: 24px;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .cols.wide-left {
+        grid-template-columns: 1.35fr 1fr;
+      }
+
+      .cols.wide-right {
+        grid-template-columns: 1fr 1.25fr;
+      }
+
+      .stack {
+        margin-top: 22px;
+        flex: 1;
+        min-height: 0;
+      }
+
+      ul,
+      ol {
+        list-style: none;
+        display: grid;
+        gap: 11px;
+        align-content: start;
+      }
+
+      li {
+        position: relative;
+        padding-left: 22px;
+      }
+
+      ul > li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 12px;
+        height: 2px;
+        background: var(--ink);
+      }
+
+      ol {
+        counter-reset: step;
+      }
+
+      ol > li {
+        counter-increment: step;
+        padding-left: 34px;
+      }
+
+      ol > li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 22px;
+        text-align: right;
+        font-weight: 800;
+        color: var(--scrub);
+        font-variant-numeric: tabular-nums;
+      }
+
+      b,
+      strong {
+        font-weight: 700;
+      }
+
+      .num {
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1.5px solid var(--glass);
+        border-radius: 14px;
+        padding: 20px 22px;
+      }
+
+      .card h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .card.ink {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+
+      .card.ink .soft {
+        color: #cfe0db;
+      }
+
+      .card.stop {
+        background: var(--alarm);
+        border-color: var(--alarm);
+        color: #fff;
+      }
+
+      .card.note {
+        background: #fbf2e2;
+        border-color: #e7cf9d;
+      }
+
+      .soft {
+        color: var(--ink-soft);
+      }
+
+      .small {
+        font-size: 16.5px;
+        line-height: 1.4;
+      }
+
+      .say {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      sup {
+        font-size: 0.68em;
+        font-weight: 700;
+        color: var(--scrub);
+        margin-left: 1px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 17.5px;
+        line-height: 1.36;
+      }
+
+      th,
+      td {
+        text-align: left;
+        vertical-align: top;
+        padding: 9px 14px 9px 0;
+        border-bottom: 1.5px solid var(--glass);
+      }
+
+      th {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        padding-bottom: 6px;
+      }
+
+      td:first-child {
+        font-weight: 700;
+        white-space: nowrap;
+        padding-right: 20px;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 14px;
+        font-size: 13.5px;
+        color: var(--ink-soft);
+      }
+
+      .shots {
+        width: 100%;
+        border-radius: 10px;
+        border: 1.5px solid var(--glass);
+        display: block;
+      }
+
+      /* Title page */
+      .title h1 {
+        font-size: 80px;
+        line-height: 1.02;
+      }
+
+      .title h1 span {
+        font-weight: 500;
+        color: var(--ink-soft);
+        font-size: 0.5em;
+        margin-left: 12px;
+      }
+
+      .title .lede {
+        font-size: 27px;
+        line-height: 1.32;
+        color: var(--ink);
+        margin-top: 22px;
+      }
+
+      .contents {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 18px;
+        margin-top: auto;
+      }
+
+      .contents div {
+        border-top: 3px solid var(--ink);
+        padding-top: 10px;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+
+      .contents b {
+        display: block;
+        font-size: 15px;
+        color: var(--scrub);
+      }
+
+      .links {
+        margin-top: 24px;
+        display: grid;
+        gap: 5px;
+        font-size: 18px;
+      }
+
+      .links span {
+        color: var(--ink-soft);
+        display: inline-block;
+        width: 92px;
+      }
+
+      .sources li {
+        font-size: 15px;
+        line-height: 1.36;
+        padding-left: 34px;
+      }
+
+      .sources {
+        gap: 8px;
+      }
+
+      .sources li::before {
+        font-size: 15px;
+      }
+
+      .hero {
+        position: absolute;
+        right: 56px;
+        top: 40px;
+        height: 640px;
+        border-radius: 22px;
+        border: 2px solid var(--glass);
+        box-shadow: 0 18px 40px rgba(16, 49, 43, 0.14);
+      }
+
+      .title .body {
+        padding-right: 420px;
+      }
+
+      .moment p {
+        font-size: 23px;
+        line-height: 1.34;
+      }
+
+      .moment p + p {
+        margin-top: 14px;
+      }
+
+      @media screen {
+        body {
+          display: grid;
+          gap: 24px;
+          justify-content: center;
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 1 -->
+    <section class="page title">
+      <div class="rail" style="--at: 6"><b>1</b></div>
+      <div class="body">
+        <p class="where">India Runs on Voice, Round 2. Theme: Healthcare access. An extension of our Round 1 idea.</p>
+        <h1>Aaram Se <span lang="hi">आराम से</span></h1>
+        <p class="lede">
+          A nurse's voice that talks a family caregiver through tube feeding at home, one step at a time, in Hindi,
+          while her hands are busy.
+        </p>
+        <div class="links">
+          <p><span>Code</span> github.com/Nitishamadeshiya/aaram-se</p>
+          <p><span>Run it</span> docker compose up, then open localhost:3000 in Chrome. No keys.</p>
+          <p><span>The name</span> “Aaram se” is Hindi for “take your time”. It is also what the app says to her.</p>
+        </div>
+        <div class="contents">
+          <div><b>Pages 2 to 6</b>Problem and solution</div>
+          <div><b>Pages 7 and 8</b>Who it is for, and how many</div>
+          <div><b>Pages 9 and 10</b>What it depends on, and what if that fails</div>
+          <div><b>Pages 11 to 13</b>Launch plan, evidence and risks</div>
+        </div>
+      </div>
+      <img class="hero" src="deck-phone.png" alt="The working prototype at step 2 of 8. It shows the instruction in Hindi, Roman letters and English, the words she can say (ho gaya, dobara, ruko), the danger words (khaansi, ulti), what the app said, and what it heard: ho gaya, understood as done." />
+    </section>
+
+    <!-- 2 -->
+    <section class="page">
+      <div class="rail" style="--at: 13"><b>2</b></div>
+      <div class="body">
+        <p class="where">Problem and solution: the problem</p>
+        <h1>After a stroke, the family becomes the nurse.</h1>
+        <div class="cols wide-left">
+          <ul>
+            <li>India had more than <span class="num">1.25 million</span> new strokes in 2021.<sup>1</sup></li>
+            <li>
+              Between <span class="num">37%</span> and <span class="num">78%</span> of stroke patients have trouble
+              swallowing, depending on how it is tested.<sup>2</sup> Some of them are sent home fed through a tube in the
+              nose.
+            </li>
+            <li>
+              Nobody at home is trained for this. A wife, a daughter or a son now gives every tube feed and turns the
+              patient, day and night.
+            </li>
+            <li>
+              PGIMER Chandigarh followed <span class="num">170</span> stroke survivors and their caregivers at home. By
+              3 months <span class="num">20.75%</span> had bedsores, <span class="num">6.72%</span> had aspiration
+              pneumonia and <span class="num">8.0%</span> had a urinary infection. By 6 months the figures were
+              <span class="num">27.66%</span>, <span class="num">9.0%</span> and <span class="num">11%</span>.<sup>3</sup>
+            </li>
+          </ul>
+          <div class="card ink moment" style="align-self: start; padding: 26px 28px">
+            <h2>The moment itself</h2>
+            <p>One hand holds the syringe. The other holds the tube. Her eyes are on the patient.</p>
+            <p>
+              She cannot hold a leaflet, scroll through a video or type a question. If the patient starts to cough, she
+              has seconds to do the right thing.
+            </p>
+            <p class="soft">This is a task done with busy hands. It needs a voice.</p>
+          </div>
+        </div>
+        <p class="foot"><span>Numbered sources are listed on page 14.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="page">
+      <div class="rail" style="--at: 20"><b>3</b></div>
+      <div class="body">
+        <p class="where">Problem and solution: why today's help does not reach that moment</p>
+        <h1>Everything she is given stops helping once her hands are full.</h1>
+        <div class="stack">
+          <table>
+            <thead>
+              <tr>
+                <th>What families get today</th>
+                <th>Why it does not work in the middle of a feed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Teaching at discharge</td>
+                <td>It happens once, quickly, on a stressful day. The first feed alone at home comes later.</td>
+              </tr>
+              <tr>
+                <td>A printed leaflet</td>
+                <td>It needs reading, a free hand, and eyes off the patient.</td>
+              </tr>
+              <tr>
+                <td>Videos and apps</td>
+                <td>
+                  The caregiver videos in the PGIMER pilot ran 7 minutes on average.<sup>3</sup> A video does not wait for
+                  her and does not know which step she is on.
+                </td>
+              </tr>
+              <tr>
+                <td>WhatsApp and phone-call tips</td>
+                <td>They build knowledge between tasks. They are not there during one.</td>
+              </tr>
+              <tr>
+                <td>A general voice assistant</td>
+                <td>It does not know the hospital's checklist, and it may make up advice.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="card note" style="margin-top: 18px">
+            <b>The gap:</b> nobody talks her through the task at her own pace, waits for her, and stops her the moment
+            something is wrong.
+          </div>
+        </div>
+        <p class="foot"><span>Numbered sources are listed on page 14.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="page">
+      <div class="rail" style="--at: 27"><b>4</b></div>
+      <div class="body">
+        <p class="where">Problem and solution: the solution</p>
+        <h1>Aaram Se speaks one step, then waits for her.</h1>
+        <div class="cols" style="margin-top: 18px; gap: 30px; grid-template-columns: 1fr 1.02fr">
+          <ol style="gap: 9px; font-size: 17.5px">
+            <li>She says <span class="say">“Khana dena hai”</span> (I have to give the feed).</li>
+            <li>The app speaks one instruction: “Pehle sabun se haath dho lijiye” (first wash your hands).</li>
+            <li>
+              It waits, silently, until she says <span class="say">“ho gaya”</span> (done). Only then does it give the
+              next step.
+            </li>
+            <li>
+              <span class="say">“Dobara”</span> repeats the step. <span class="say">“Ruko”</span> makes it wait. Before
+              any feed goes in, it asks a yes or no question about the tube.
+            </li>
+            <li>
+              She says the amount, <span class="say">“do sau ml”</span>. It reads it back and saves only after
+              <span class="say">“haan”</span>.
+            </li>
+            <li>It ends with clock times: the next feed, and when to turn the patient.</li>
+            <li><span class="say">“Is hafte ka haal batao”</span> reads out the week's record.</li>
+          </ol>
+          <div style="display: grid; gap: 14px; align-content: start">
+            <img class="shots" src="deck-screens.png" alt="Three screens of the working prototype: step 3 of 8 asking whether the mark on the tube is in its place, the amount 200 ml being read back before saving, and the red stop screen after a danger word." />
+            <div class="card stop small" style="padding: 13px 18px">
+              <b>The danger rule.</b> If she says “khaansi aa rahi hai” (she is coughing), “ulti” (vomit) or “saans
+              nahi aa rahi” (cannot breathe) at any moment, it stops at once: stop the feed, close the tube, keep the
+              head raised, call the hospital.
+            </div>
+          </div>
+        </div>
+        <p class="foot"><span>The picture shows the working prototype. Its content is described in the text beside it.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="page">
+      <div class="rail" style="--at: 34"><b>5</b></div>
+      <div class="body">
+        <p class="where">Problem and solution: built for a real home</p>
+        <h1>Most of the work went into what happens when voice goes wrong.</h1>
+        <div class="cols" style="margin-top: 18px">
+          <div style="display: grid; gap: 12px; align-content: start">
+            <div class="card ink" style="padding: 16px 20px">
+              <b>Rule 1.</b> Never move to the next step on a guess. If it is not sure she said “ho gaya”, it asks:
+              “Aapne ‘ho gaya’ bola? ‘Haan’ boliye.”
+            </div>
+            <div class="card stop" style="padding: 16px 20px">
+              <b>Rule 2.</b> A danger word stops the feed at once, even half heard, even while the app is talking.
+            </div>
+            <ul class="small" style="gap: 8px; margin-top: 4px">
+              <li>
+                <b>Medical questions</b> (“dawai bhi de doon?”): it refuses in a fixed sentence and tells her to ask the
+                nurse.
+              </li>
+              <li><b>Amounts</b> outside 50 to 500 ml are asked again, and every amount is read back.</li>
+            </ul>
+          </div>
+          <ul class="small" style="gap: 9px">
+            <li>
+              <b>Its own voice.</b> The microphone hears the app speak, and its prompts contain the very words it waits
+              for. It recognises its own sentences and ignores them, but keeps a reply that follows straight after.
+            </li>
+            <li>
+              <b>Television and other people.</b> Three stray phrases get one reminder. If voice keeps failing it says
+              so once, puts answer buttons on screen, and stops repeating itself.
+            </li>
+            <li>
+              <b>Silence.</b> Feeding is slow, so silence is normal. It gives one gentle reminder per step. At the
+              feeding step that reminder is “Aaram se dijiye, jaldi nahi hai” (take your time, there is no hurry).
+            </li>
+            <li>
+              <b>Microphone refused or speech service down.</b> It says so aloud and on screen, the on-screen answers
+              take over, and it keeps trying to listen again.
+            </li>
+            <li>
+              <b>Mixed language and dialect.</b> “Ho gail”, “kar diya”, “done” and “feed done ho gaya” all mean done.
+              “Dedh sau”, “ढाई सौ” and “200ml” are all amounts.
+            </li>
+            <li><b>No Hindi voice on the device.</b> Every line is shown large in Hindi, Roman letters and English.</li>
+          </ul>
+        </div>
+        <p class="foot"><span>Each behaviour on this page is covered by an automated test in the repository.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="page">
+      <div class="rail" style="--at: 41"><b>6</b></div>
+      <div class="body">
+        <p class="where">Problem and solution: what works today</p>
+        <h1>A working prototype of one flow, end to end, by voice.</h1>
+        <div class="cols" style="margin-top: 20px">
+          <ul>
+            <li>The whole feed is done by speaking Hindi. English commands work too.</li>
+            <li>
+              It starts with one command, <b>docker compose up</b>, opens on port 3000, and needs no keys and no .env
+              file. Listening and speaking use what the Chrome browser already has.
+            </li>
+            <li>
+              The app can say only <span class="num">31</span> fixed sentences, kept in one file. It cannot write
+              medical advice, because it cannot write anything.
+            </li>
+            <li>
+              <span class="num">76</span> unit tests and <span class="num">89</span> browser checks in real Chrome run
+              on every change. One test plays the app's own voice back to it as echo, to prove it never answers itself.
+            </li>
+            <li>
+              About <span class="num">3,800</span> lines of app code, written during the hackathon. No framework and no
+              build step.
+            </li>
+          </ul>
+          <div class="card note">
+            <h2>Honest limits</h2>
+            <ul class="small" style="gap: 8px">
+              <li>
+                The eight steps are demo content from published tube-feeding leaflets.<sup>10</sup> A nurse has not
+                approved them yet. It must not be used with a real patient yet.
+              </li>
+              <li>
+                Hospitals differ. For example, UK leaflets also ask for a pH-paper test of the tube before every feed.
+                That is why the script is one file that the hospital replaces.
+              </li>
+              <li>Tested in Chrome on a laptop. Not yet tested on Android phones.</li>
+              <li>Hindi and English only, with a few Bhojpuri and mixed phrases.</li>
+              <li>No patient has used it. Nothing here is a clinical result.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="foot"><span>Numbered sources are listed on page 14.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="page">
+      <div class="rail" style="--at: 48"><b>7</b></div>
+      <div class="body">
+        <p class="where">Who it is for: the users</p>
+        <h1>For the person at the bedside, chosen by the hospital that sends her home.</h1>
+        <div class="cols" style="margin-top: 20px">
+          <div style="display: grid; gap: 12px; align-content: start">
+            <div class="card">
+              <h2>The user</h2>
+              <p>
+                The family member who cares for a bedridden patient sent home with a feeding tube: a wife, a daughter, a
+                daughter-in-law or a son. She is not a nurse, she is tired, and her hands are busy.
+              </p>
+            </div>
+            <div class="card">
+              <h2>Who chooses it and pays</h2>
+              <p>
+                The hospital ward that discharges the patient (stroke and neurosurgery first), and home-care providers.
+                Families never pay.
+              </p>
+            </div>
+          </div>
+          <div style="display: grid; gap: 12px; align-content: start">
+            <div class="card">
+              <h2>Why she can use it</h2>
+              <ul style="gap: 8px">
+                <li>
+                  More than <span class="num">80%</span> of the caregivers in the PGIMER study already used a
+                  smartphone.<sup>3</sup>
+                </li>
+                <li>
+                  <span class="num">92%</span> of the 25 patient and caregiver pairs in its pilot preferred
+                  Hindi.<sup>3</sup>
+                </li>
+                <li>It is a web link. There is nothing to install and no account to make.</li>
+                <li>One touch to start. After that she only speaks.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h2>What she needs</h2>
+              <p>A smartphone with Chrome, mobile data, and the link from her hospital.</p>
+            </div>
+          </div>
+        </div>
+        <p class="foot"><span>Numbered sources are listed on page 14.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="page">
+      <div class="rail" style="--at: 55"><b>8</b></div>
+      <div class="body">
+        <p class="where">Who it is for: how many (addressable market)</p>
+        <h1>About 2.1 million bedridden elders, and more than 1.25 million new strokes a year.</h1>
+        <div class="stack" style="margin-top: 18px">
+          <table>
+            <thead>
+              <tr>
+                <th>Circle</th>
+                <th>How many</th>
+                <th>Where the number comes from</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Families nursing a bedridden elder</td>
+                <td><span class="num">About 2.1 million</span> at any time</td>
+                <td>
+                  149 million Indians were aged 60 or over on 1 July 2022.<sup>4</sup> 1.4% of people aged 60 or over are
+                  confined to bed.<sup>5</sup> 149 million × 1.4% = 2.09 million. The multiplication is ours.
+                </td>
+              </tr>
+              <tr>
+                <td>New families each year, from stroke alone</td>
+                <td><span class="num">More than 1.25 million</span> strokes a year</td>
+                <td>
+                  India, 2021.<sup>1</sup> Between 37% and 78% have trouble swallowing early on.<sup>2</sup>
+                </td>
+              </tr>
+              <tr>
+                <td>Patients tube-fed at home</td>
+                <td><span class="num">Not known</span></td>
+                <td>
+                  We found no national count, and we will not guess one. The first job of the pilot is to count
+                  tube-feeding discharges per month on the partner ward.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="cols" style="margin-top: 16px; gap: 20px">
+            <div class="card" style="padding: 14px 18px">
+              <b>Where we start:</b> one task (tube feeding), one language (Hindi), one ward. The same engine then
+              carries other bedside tasks: turning and bedsore care, catheter care, and more languages.
+            </div>
+            <div class="card" style="padding: 14px 18px">
+              <b>What is at stake in money:</b> the average medical bill for one hospital stay was
+              <span class="num">₹16,676</span> in rural India and <span class="num">₹26,475</span> in urban India in
+              2017 to 2018, not counting childbirth.<sup>5</sup>
+            </div>
+          </div>
+        </div>
+        <p class="foot"><span>Numbered sources are listed on page 14.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="page">
+      <div class="rail" style="--at: 62"><b>9</b></div>
+      <div class="body">
+        <p class="where">What it depends on: voice tools</p>
+        <h1>Two voice tools, both free today, both replaceable.</h1>
+        <div class="stack" style="margin-top: 14px">
+          <table style="font-size: 16.4px">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Listening (speech to text)</th>
+                <th>Speaking (text to speech)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>What we use today</td>
+                <td>The speech recognition built into Chrome, set to Hindi.</td>
+                <td>The Hindi voice built into the browser.</td>
+              </tr>
+              <tr>
+                <td>Cost today</td>
+                <td>Free. No key.</td>
+                <td>Free. No key.</td>
+              </tr>
+              <tr>
+                <td>Risks</td>
+                <td>
+                  Needs internet. Chrome sends the sound to Google. There is no service guarantee. Works best in Chrome.
+                </td>
+                <td>Voice quality differs by device. Some devices have no Hindi voice.</td>
+              </tr>
+              <tr>
+                <td>If it stops working</td>
+                <td>
+                  Already built: the app notices within three tries, says so aloud, and puts answer buttons on screen so
+                  the feed can still be finished.
+                </td>
+                <td>Already built: every line stays on screen in Hindi, Roman letters and English.</td>
+              </tr>
+              <tr>
+                <td>If it gets costly, or we must replace it</td>
+                <td>
+                  One file changes (speech.js). Options with listed prices: Sarvam speech to text at ₹30 per hour of
+                  audio;<sup>6</sup> Google Cloud Speech-to-Text at $0.016 per minute.<sup>7</sup> Or an open model such
+                  as Whisper on our own server.
+                </td>
+                <td>
+                  The script is only 31 sentences, about 1,250 characters. Record a real nurse once, or generate the
+                  audio once: at ₹30 per 10,000 characters<sup>6</sup> that is under ₹5 per language, one time. After
+                  that, speaking has no running cost and depends on nobody.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="foot"><span>Prices are the providers' public list prices, read on 29 November 2026. Sources on page 14.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="page">
+      <div class="rail" style="--at: 69"><b>10</b></div>
+      <div class="body">
+        <p class="where">What it depends on: AI models and other services</p>
+        <h1>No AI model is needed to run it. The one we allow is optional.</h1>
+        <div class="cols wide-left" style="margin-top: 16px; gap: 26px">
+          <table style="font-size: 16px; align-self: start">
+            <tbody>
+              <tr>
+                <td>Understanding</td>
+                <td>
+                  Our own word lists for Hindi, Roman Hindi, some Bhojpuri and English. No model, no key, no cost, and
+                  the same answer every time.
+                </td>
+              </tr>
+              <tr>
+                <td>AI model (optional)</td>
+                <td>
+                  Any OpenAI-compatible model, used only to label a phrase the word lists missed. Off by default. If it
+                  gets costly or stops, nothing changes for her: the app shows “key not set” and works fully. It can
+                  never write a sentence the app speaks.
+                </td>
+              </tr>
+              <tr>
+                <td>Hosting</td>
+                <td>
+                  Plain files and a 200-line server with no packages. Runs in Docker, or as plain files on any free
+                  static host such as GitHub Pages. If a host fails, we move the files.
+                </td>
+              </tr>
+              <tr>
+                <td>Phone and network</td>
+                <td>
+                  A smartphone with Chrome and mobile data. Risk: patchy internet. Plan: recognise the command phrases on
+                  the phone and play recorded audio, so a feed can finish offline.
+                </td>
+              </tr>
+              <tr>
+                <td>The hospital</td>
+                <td>
+                  The largest dependency is not technical. A nurse must approve every sentence before a family uses it.
+                  The launch plan starts there.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="card" style="align-self: start">
+            <h2>Running cost per family if we must pay for listening</h2>
+            <p class="small soft">Our arithmetic. Assumptions: the microphone is open about 25 minutes per feed, she speaks for about 1 minute of it, 5 feeds a day.</p>
+            <ul class="small" style="gap: 7px; margin-top: 10px">
+              <li>Sending everything at ₹30 per hour:<sup>6</sup> <span class="num">₹12.50</span> per feed.</li>
+              <li>
+                Sending only her speech: <span class="num">₹0.50</span> per feed, <span class="num">₹2.50</span> a day,
+                about <span class="num">₹75</span> a month.
+              </li>
+              <li>With the browser's own recogniser, as today: <span class="num">₹0</span>.</li>
+            </ul>
+            <p class="small" style="margin-top: 10px">
+              So the design choice that controls cost is to detect speech on the phone and send only that.
+            </p>
+          </div>
+        </div>
+        <p class="foot"><span>Numbered sources are listed on page 14.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="page">
+      <div class="rail" style="--at: 76"><b>11</b></div>
+      <div class="body">
+        <p class="where">Launch plan (go-to-market)</p>
+        <h1>The hospital is the trusted voice. Aaram Se carries that voice home.</h1>
+        <div class="stack" style="margin-top: 18px">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+            <div class="card" style="padding: 16px 18px">
+              <h2>Stage 1. Make it safe</h2>
+              <p class="small soft">Weeks 0 to 6, one teaching hospital</p>
+              <ul class="small" style="gap: 7px; margin-top: 8px">
+                <li>
+                  A nurse educator and a swallowing therapist replace the demo checklist with their own, including
+                  their tube check and their emergency number.
+                </li>
+                <li>They sign off every sentence in the script file.</li>
+                <li>15 caregivers try it on the ward before discharge.</li>
+              </ul>
+            </div>
+            <div class="card" style="padding: 16px 18px">
+              <h2>Stage 2. One-ward pilot</h2>
+              <p class="small soft">Months 2 to 8, a stroke ward</p>
+              <ul class="small" style="gap: 7px; margin-top: 8px">
+                <li>
+                  The nurse introduces it during discharge teaching: a QR code on the discharge card, and the first
+                  guided feed done on the ward.
+                </li>
+                <li>175 families with Aaram Se, 175 with usual teaching.</li>
+                <li>
+                  Main measure: bedsores at 3 months, 20.75% today.<sup>3</sup> The pilot is sized to detect a fall to
+                  10% (80% power, 5% significance).
+                </li>
+              </ul>
+            </div>
+            <div class="card" style="padding: 16px 18px">
+              <h2>Stage 3. Spread</h2>
+              <p class="small soft">Months 9 to 18</p>
+              <ul class="small" style="gap: 7px; margin-top: 8px">
+                <li>
+                  Through people who already teach caregivers: hospital discharge desks, home-care agencies,
+                  physiotherapists.
+                </li>
+                <li>Hospitals and providers pay. Families never do.</li>
+                <li>Bengali, Marathi, Tamil and Telugu next, each approved by a nurse who speaks it.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card note" style="margin-top: 14px; padding: 13px 18px">
+            <b>Why this route works for a voice product:</b> it is a web link, so it travels as a QR code or a WhatsApp
+            message and needs no app store. We also measure chest infections, readmissions, feeds logged and feeds
+            stopped. We have no hospital partner yet; finding the first one is the first step.
+          </div>
+        </div>
+        <p class="foot"><span>Numbered sources are listed on page 14.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="page">
+      <div class="rail" style="--at: 83"><b>12</b></div>
+      <div class="body">
+        <p class="where">Launch plan: evidence and risks</p>
+        <h1>Why we think it can work, and the result that keeps us careful.</h1>
+        <div class="cols" style="margin-top: 18px">
+          <div style="display: grid; gap: 12px; align-content: start">
+            <div class="card">
+              <h2>Encouraging</h2>
+              <p>
+                Training families in hospital has been linked to fewer problems at home:
+                <span class="num">71%</span> fewer complications in the 30 days after surgery, in a study of
+                <span class="num">188</span> patient and caregiver pairs.<sup>8</sup> This is an association, not a
+                trial.
+              </p>
+            </div>
+            <div class="card note">
+              <h2>Sobering</h2>
+              <p>
+                The ATTEND trial trained the families of <span class="num">1,250</span> stroke patients in
+                <span class="num">14</span> Indian hospitals to do rehabilitation at home. It did not help:
+                <span class="num">47%</span> were dead or dependent at 6 months in both groups (odds ratio 0.98, 95%
+                confidence interval 0.78 to 1.23).<sup>9</sup>
+              </p>
+            </div>
+          </div>
+          <div style="display: grid; gap: 12px; align-content: start">
+            <div class="card ink">
+              <h2>What we take from both</h2>
+              <p>
+                Teaching once is not enough. Aaram Se is there at the moment of the task, every time. And we will
+                measure complications instead of assuming them.
+              </p>
+            </div>
+            <ul class="small" style="gap: 8px">
+              <li>
+                <b>Clinical safety.</b> A fixed script, a nurse's sign-off, a stop rule, and no resuming a feed after a
+                stop.
+              </li>
+              <li>
+                <b>Noisy homes and other dialects.</b> Word lists per language, confirmation when unsure, and on-screen
+                answers when voice fails.
+              </li>
+              <li>
+                <b>Privacy.</b> The feed record stays on the phone. Speech goes to the recogniser, so families need
+                clear consent, or recognition on the phone.
+              </li>
+              <li><b>Adoption.</b> One touch to start, no reading needed, introduced in person by her own nurse.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="foot"><span>Numbered sources are listed on page 14.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="page">
+      <div class="rail" style="--at: 90"><b>13</b></div>
+      <div class="body">
+        <p class="where">In one page</p>
+        <h1>It waits for her. That is the whole idea.</h1>
+        <div class="cols" style="margin-top: 22px">
+          <ul style="gap: 14px; font-size: 18.5px">
+            <li><b>It waits.</b> Leaflets and videos move at their own speed. Aaram Se moves at hers.</li>
+            <li>
+              <b>It is safe by design.</b> A fixed script, a danger word that beats every other rule, and a refusal for
+              medical questions.
+            </li>
+            <li>
+              <b>It shows its work.</b> Every screen shows what it said, what it heard and how it understood it.
+            </li>
+            <li><b>It needs nothing.</b> No account, no install and no keys. One command starts it.</li>
+          </ul>
+          <div style="display: grid; gap: 12px; align-content: start">
+            <div class="card">
+              <h2>The four things this deck was asked to cover</h2>
+              <ul class="small" style="gap: 7px">
+                <li><b>Problem and solution:</b> pages 2 to 6.</li>
+                <li><b>Who it is for and how many:</b> pages 7 and 8.</li>
+                <li><b>What it depends on, and what happens if that gets costly or stops:</b> pages 9 and 10.</li>
+                <li><b>Launch plan:</b> pages 11 and 12.</li>
+              </ul>
+            </div>
+            <div class="card ink">
+              <p>
+                Try it: run <b>docker compose up</b>, open localhost:3000 in Chrome, press Start and say “Khana dena
+                hai”.
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="foot"><span>github.com/Nitishamadeshiya/aaram-se</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="page">
+      <div class="rail" style="--at: 96"><b>14</b></div>
+      <div class="body">
+        <p class="where">Sources</p>
+        <h1 style="font-size: 30px">Every figure in this deck, and where it comes from.</h1>
+        <ol class="sources" style="margin-top: 14px">
+          <li>
+            GBD 2021 Stroke Risk Factor Collaborators. Global, regional, and national burden of stroke and its risk
+            factors, 1990 to 2021. Lancet Neurology 2024;23:973–1003. India had more than 1.25 million new strokes in
+            2021.
+          </li>
+          <li>
+            Martino R, Foley N, Bhogal S, Diamant N, Speechley M, Teasell R. Dysphagia after stroke: incidence,
+            diagnosis, and pulmonary complications. Stroke 2005;36:2756–63. Incidence 37% to 45% by screening, 51% to
+            55% by clinical testing, 64% to 78% by instrumental testing.
+          </li>
+          <li>
+            Kumar et al., PGIMER Chandigarh. Journal of Neurosciences in Rural Practice 2024;15:217–26. 170 stroke
+            survivor and caregiver pairs followed at home: complication rates at 3 and 6 months, smartphone use among
+            caregivers, and a pilot of 25 pairs (language preference, video length).
+          </li>
+          <li>UNFPA and International Institute for Population Sciences. India Ageing Report 2023. 149 million people aged 60 or over on 1 July 2022.</li>
+          <li>
+            National Statistical Office, Government of India. Health in India, NSS 75th round, July 2017 to June 2018.
+            Share of people aged 60 or over confined to bed; average medical expenditure per hospitalisation, excluding
+            childbirth.
+          </li>
+          <li>Sarvam AI, API pricing, sarvam.ai/api-pricing. Speech to text ₹30 per hour of audio; text to speech (Bulbul v3) ₹30 per 10,000 characters. Read on 29 November 2026.</li>
+          <li>Google Cloud, Speech-to-Text pricing, cloud.google.com/speech-to-text/pricing. Standard recognition, version 2: $0.016 per minute for the first 500,000 minutes a month. Read on 29 November 2026.</li>
+          <li>Noora Health, Care Companion Program study. Journal of Global Health Reports, 2019. 188 patient and caregiver pairs; 71% reduction in complications in the 30 days after surgery.</li>
+          <li>
+            ATTEND Collaborative Group. Family-led rehabilitation after stroke in India (ATTEND): a randomised
+            controlled trial. Lancet 2017;390:588–99. Dead or dependent at 6 months: 285 of 607 (47%) with family-led
+            rehabilitation, 287 of 605 (47%) with usual care.
+          </li>
+          <li>
+            Home tube-feeding leaflets used for the demo steps: Frimley Health NHS Foundation Trust, “Your guide to NG
+            tube feeding”; Kent Community Health NHS Foundation Trust, “Nasogastric feeding tube”; UMass Memorial
+            Health, “Checking placement of nasogastric (NG) feeding tube”. Links are in the repository's README.
+          </li>
+        </ol>
+        <p class="foot"><span>Our own arithmetic is marked on the page where it appears. The pilot size on page 11 (175 families in each group) is our calculation for a fall in bedsores from 20.75% to 10%.</span><span>Aaram Se</span></p>
+      </div>
+    </section>
+  </body>
+</html>

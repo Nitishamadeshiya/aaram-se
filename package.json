@@ -1,0 +1,15 @@
+{
+  "name": "aaram-se",
+  "version": "0.1.0",
+  "description": "Aaram Se: a voice-first prototype that talks a family caregiver through tube feeding at home, one step at a time, in Hindi.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test"
+  }
+}

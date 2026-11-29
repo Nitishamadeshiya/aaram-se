@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Aaram Se (आराम से): a nurse's voice for tube feeding at home</title>
+    <meta
+      name="description"
+      content="Aaram Se is a voice-first prototype for India. It talks a family caregiver through tube feeding a bedridden patient at home, one step at a time, in Hindi, while her hands are busy."
+    />
+    <meta name="theme-color" content="#eef4f1" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/anek-devanagari-devanagari-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body data-screen="start">
+    <div class="shell">
+      <main class="phone" id="phone">
+        <header class="bar">
+          <p class="brand"><span lang="hi">आराम से</span> <span class="brand-roman" lang="en">Aaram Se</span></p>
+          <p class="status" id="status" role="status" data-mode="idle"><span class="dot" aria-hidden="true"></span><span id="status-text" lang="hi">तैयार</span></p>
+        </header>
+
+        <!-- Start: one touch turns on the microphone and the speaker. After this, no touching is needed. -->
+        <section class="screen screen-start" id="screen-start" aria-labelledby="start-title">
+          <div class="start-copy">
+            <h1 id="start-title" lang="hi">नर्स की आवाज़, जो हर स्टेप में साथ चलती है</h1>
+            <p class="start-en" lang="en">
+              A nurse's voice that talks you through tube feeding at home, one step at a time, while your hands are busy.
+            </p>
+          </div>
+
+          <div class="start-action">
+            <button type="button" class="button button-primary button-start" id="start-button">
+              <span lang="hi">शुरू करें</span>
+              <span class="button-en" lang="en">Start</span>
+            </button>
+            <p class="start-hint" lang="en">
+              Use Google Chrome and allow the microphone. Then just speak: <span lang="hi">“खाना देना है”</span>.
+            </p>
+          </div>
+
+          <ol class="preview" id="preview" aria-label="The eight steps of a feed"></ol>
+        </section>
+
+        <!-- Home -->
+        <section class="screen screen-home" id="screen-home" aria-live="polite">
+          <div class="spoken">
+            <p class="line-hi" id="home-hi" lang="hi"></p>
+            <p class="line-roman" id="home-roman" lang="hi-Latn"></p>
+            <p class="line-en" id="home-en" lang="en"></p>
+          </div>
+
+          <div class="say">
+            <p class="say-title"><span lang="hi">आप बोल सकती हैं</span> <span class="say-title-en" lang="en">You can say</span></p>
+            <button type="button" class="phrase" data-say="खाना देना है">
+              <span class="phrase-hi" lang="hi">“खाना देना है”</span>
+              <span class="phrase-en" lang="en">Khana dena hai. Start a tube feed.</span>
+            </button>
+            <button type="button" class="phrase" data-say="इस हफ़्ते का हाल बताओ">
+              <span class="phrase-hi" lang="hi">“इस हफ़्ते का हाल बताओ”</span>
+              <span class="phrase-en" lang="en">Is hafte ka haal batao. Hear this week's record.</span>
+            </button>
+          </div>
+
+          <p class="next" id="next" hidden></p>
+        </section>
+
+        <!-- Task: one instruction at a time -->
+        <section class="screen screen-task" id="screen-task">
+          <ol class="scale" id="scale" aria-label="Steps"></ol>
+          <div class="now" aria-live="polite">
+            <p class="count" id="count"></p>
+            <div class="spoken">
+              <p class="line-hi" id="line-hi" lang="hi"></p>
+              <p class="line-roman" id="line-roman" lang="hi-Latn"></p>
+              <p class="line-en" id="line-en" lang="en"></p>
+            </div>
+            <div class="hints" id="hints" hidden>
+              <p class="hints-say" lang="hi"><span class="hints-label">बोलिए</span> <span id="hints-words"></span></p>
+              <p class="hints-en" id="hints-en" lang="en"></p>
+            </div>
+            <div class="answers" id="answers" hidden></div>
+            <div class="danger-hint" id="danger-hint">
+              <p lang="hi" id="danger-hi"></p>
+              <p class="danger-en" lang="en" id="danger-en"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stop: the only red screen in the app -->
+        <section class="screen screen-stop" id="screen-stop" aria-live="assertive">
+          <div class="spoken">
+            <p class="line-hi" id="stop-hi" lang="hi"></p>
+            <p class="line-roman" id="stop-roman" lang="hi-Latn"></p>
+            <p class="line-en" id="stop-en" lang="en"></p>
+          </div>
+          <div class="stop-actions">
+            <a class="button button-call" id="call-button" href="tel:108">
+              <span lang="hi">हॉस्पिटल को फ़ोन करें</span>
+              <span class="button-en" lang="en">Call the hospital: <span id="call-number">108</span></span>
+            </a>
+            <button type="button" class="button button-ghost" id="stop-back">
+              <span lang="hi">ठीक है</span>
+              <span class="button-en" lang="en">or say “theek hai” to go back</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Record -->
+        <section class="screen screen-record" id="screen-record" aria-live="polite">
+          <div class="spoken">
+            <p class="line-hi" id="record-hi" lang="hi"></p>
+            <p class="line-roman" id="record-roman" lang="hi-Latn"></p>
+            <p class="line-en" id="record-en" lang="en"></p>
+          </div>
+          <ul class="feeds" id="feeds"></ul>
+          <button type="button" class="button button-ghost" id="record-back">
+            <span lang="hi">ठीक है</span>
+            <span class="button-en" lang="en">or say “theek hai” to go back</span>
+          </button>
+        </section>
+
+        <footer class="ear">
+          <p class="notice" id="notice" role="alert" hidden></p>
+          <p class="ear-row" id="said-row" hidden>
+            <span class="ear-label" lang="hi">बोली</span>
+            <span class="ear-text"><span id="said-hi" lang="hi"></span> <span class="ear-en" id="said-en" lang="en"></span></span>
+          </p>
+          <p class="ear-row" id="heard-row" hidden>
+            <span class="ear-label" lang="hi">सुना</span>
+            <span class="ear-text"><span id="heard-text"></span> <span class="ear-en" id="heard-meaning" lang="en"></span></span>
+          </p>
+          <p class="disclaimer" lang="en">Demo. Steps will be replaced by a nurse-approved checklist.</p>
+        </footer>
+      </main>
+
+      <aside class="side" lang="en">
+        <details class="panel" id="tester" open>
+          <summary>No microphone? Type what you would say</summary>
+          <p class="panel-note">
+            This sends your words through the same listening rules as speech. It is here so the flow can be tried
+            without a microphone or without Hindi.
+          </p>
+          <form class="type-form" id="type-form" autocomplete="off">
+            <label class="visually-hidden" for="type-input">What you would say</label>
+            <input id="type-input" name="say" type="text" inputmode="text" placeholder="ho gaya, dobara, do sau ml ..." />
+            <button type="submit" class="button button-small">Say it</button>
+          </form>
+          <div class="chips" id="chips"></div>
+          <div class="options">
+            <label class="option"><input type="checkbox" id="unsure-toggle" /> Send as a low-confidence phrase (0.4)</label>
+            <label class="option">
+              Listen for
+              <select id="language">
+                <option value="hi-IN" selected>Hindi (hi-IN)</option>
+                <option value="en-IN">English, India (en-IN)</option>
+              </select>
+            </label>
+          </div>
+          <div class="tools">
+            <button type="button" class="link-button" id="due-turn">Make the turn reminder due now</button>
+            <button type="button" class="link-button" id="reset-data">Clear saved feeds and start again</button>
+          </div>
+        </details>
+
+        <details class="panel" id="about" open>
+          <summary>What runs this prototype</summary>
+          <dl class="facts">
+            <div><dt>Listening</dt><dd id="fact-listening">Checking</dd></div>
+            <div><dt>Speaking</dt><dd id="fact-speaking">Checking</dd></div>
+            <div><dt>Understanding</dt><dd>Built-in word lists for Hindi, Hinglish and English. No key.</dd></div>
+            <div><dt>AI helper</dt><dd id="fact-helper">Checking</dd></div>
+            <div><dt>Your data</dt><dd id="fact-data">Checking</dd></div>
+          </dl>
+          <p class="panel-note">
+            Every sentence the app speaks comes from one fixed script file. It never writes medical advice of its own.
+          </p>
+        </details>
+      </aside>
+    </div>
+
+    <noscript><p class="noscript">Aaram Se needs JavaScript to listen and speak.</p></noscript>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
